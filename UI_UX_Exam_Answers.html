@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI/UX Design — Complete Exam Answers</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --ink-light: #2d2d4e;
+    --accent: #c0392b;
+    --accent2: #e67e22;
+    --gold: #d4a017;
+    --cream: #fdf8f0;
+    --cream2: #f5ede0;
+    --border: #d6c9b4;
+    --code-bg: #f0ece4;
+    --highlight: #fff3cd;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.85;
+  }
+
+  /* COVER */
+  .cover {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 80px 60px 70px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent, transparent 40px,
+      rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 80px
+    );
+  }
+  .cover-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .cover h1 span { color: var(--gold); }
+  .cover-sub {
+    font-size: 18px;
+    opacity: 0.75;
+    font-style: italic;
+    margin-bottom: 40px;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .cover-meta-item {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    opacity: 0.6;
+  }
+  .cover-meta-item strong { color: var(--gold); opacity: 1; }
+
+  /* TOC */
+  .toc {
+    background: var(--cream2);
+    border-bottom: 2px solid var(--border);
+    padding: 50px 60px;
+  }
+  .toc h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--accent);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 8px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: background 0.2s;
+  }
+  .toc-item:hover { background: rgba(192,57,43,0.06); }
+  .toc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+    min-width: 28px;
+    padding-top: 2px;
+  }
+  .toc-title { font-size: 14px; font-weight: 600; line-height: 1.4; }
+
+  /* MAIN CONTENT */
+  .content { max-width: 900px; margin: 0 auto; padding: 0 40px 80px; }
+
+  /* QUESTION BLOCK */
+  .question-block {
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 3px solid var(--ink);
+  }
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  .q-badge {
+    background: var(--accent);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 3px;
+    white-space: nowrap;
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+  .q-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 2.5vw, 22px);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .marks-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 2px 8px;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+
+  /* SECTIONS */
+  .section {
+    margin-bottom: 28px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::before {
+    content: '';
+    width: 4px;
+    height: 20px;
+    background: var(--accent);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; }
+
+  /* BULLET LISTS */
+  ul.styled, ol.styled {
+    margin: 10px 0 14px 20px;
+  }
+  ul.styled li, ol.styled li {
+    margin-bottom: 6px;
+    padding-left: 4px;
+  }
+  ul.styled li::marker { color: var(--accent); }
+  ol.styled li::marker { color: var(--accent); font-weight: 600; }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: var(--highlight);
+    border-left: 4px solid var(--gold);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    margin: 18px 0;
+    font-size: 15px;
+  }
+  .highlight-box strong { color: var(--ink-light); }
+
+  /* EXAM BOX */
+  .exam-box {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 22px;
+    margin: 18px 0;
+  }
+  .exam-box-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .exam-box ul {
+    margin-left: 18px;
+  }
+  .exam-box ul li {
+    margin-bottom: 5px;
+    font-size: 14.5px;
+  }
+  .exam-box ul li::marker { color: var(--accent2); }
+
+  /* DIAGRAM / FLOWCHART */
+  .diagram {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    margin: 20px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    overflow-x: auto;
+  }
+  .diagram-title {
+    font-family: 'Source Serif 4', serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-style: italic;
+  }
+  .flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .flow-box {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 9px 22px;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 500;
+    min-width: 260px;
+    max-width: 420px;
+    line-height: 1.4;
+  }
+  .flow-box.accent { background: var(--accent); }
+  .flow-box.gold { background: var(--gold); color: var(--ink); }
+  .flow-box.outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+  }
+  .flow-arrow {
+    font-size: 18px;
+    color: var(--accent);
+    line-height: 1.2;
+    margin: 2px 0;
+  }
+  .flow-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 4px 0;
+  }
+  .flow-row .flow-box {
+    min-width: 160px;
+    font-size: 11.5px;
+  }
+
+  /* TABLE */
+  .styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 14px;
+  }
+  .styled-table th {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .styled-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .styled-table tr:nth-child(even) td { background: var(--cream2); }
+  .styled-table tr:hover td { background: rgba(192,57,43,0.05); }
+
+  /* TERM */
+  .term {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* CONCLUSION */
+  .conclusion {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin-top: 20px;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .conclusion::before {
+    content: '✦ Conclusion';
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px dashed var(--border);
+    margin: 30px 0;
+  }
+
+  @media print {
+    .question-block { page-break-before: always; }
+    .cover { page-break-after: always; }
+  }
+  @media (max-width: 640px) {
+    .content { padding: 0 20px 60px; }
+    .cover { padding: 50px 24px; }
+    .toc { padding: 30px 24px; }
+    .q-header { flex-direction: column; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-label">Complete Study Guide · KL6 Bloom's Taxonomy</div>
+  <h1>User Interface &amp; <span>UX Design</span><br>Exam Answers</h1>
+  <p class="cover-sub">10 Questions · 10 Marks Each · Exam-Ready Format</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><strong>Questions</strong> 10</div>
+    <div class="cover-meta-item"><strong>Level</strong> KL6 – Creating</div>
+    <div class="cover-meta-item"><strong>Source</strong> Course PDFs (Strictly)</div>
+    <div class="cover-meta-item"><strong>Format</strong> Intro · Explanation · Diagram · Exam Points</div>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <div class="toc-grid">
+    <a class="toc-item" href="#q1"><span class="toc-num">Q1</span><span class="toc-title">Hospital Interface – Screen-Based Controls</span></a>
+    <a class="toc-item" href="#q2"><span class="toc-num">Q2</span><span class="toc-title">Main Window vs Sub-Windows – Effective Design</span></a>
+    <a class="toc-item" href="#q3"><span class="toc-num">Q3</span><span class="toc-title">Feedback &amp; Guidance – Game Examples</span></a>
+    <a class="toc-item" href="#q4"><span class="toc-num">Q4</span><span class="toc-title">E-Commerce – Menus &amp; Navigation Design</span></a>
+    <a class="toc-item" href="#q5"><span class="toc-num">Q5</span><span class="toc-title">Recruitment Portal – Human Factors in UI</span></a>
+    <a class="toc-item" href="#q6"><span class="toc-num">Q6</span><span class="toc-title">Video Streaming – Desktop vs Mobile Layout</span></a>
+    <a class="toc-item" href="#q7"><span class="toc-num">Q7</span><span class="toc-title">Iterative Evaluation – Test, Test &amp; Retest</span></a>
+    <a class="toc-item" href="#q8"><span class="toc-num">Q8</span><span class="toc-title">Image Repository – Seven Design Principles</span></a>
+    <a class="toc-item" href="#q9"><span class="toc-num">Q9</span><span class="toc-title">Internationalization – Usability &amp; Accessibility</span></a>
+    <a class="toc-item" href="#q10"><span class="toc-num">Q10</span><span class="toc-title">Card-Matching Game – Direct &amp; Indirect Manipulation</span></a>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<!-- ==================== Q1 ==================== -->
+<div class="question-block" id="q1">
+  <div class="q-header">
+    <div class="q-badge">Q1</div>
+    <div>
+      <div class="marks-tag">10 Marks · KL6</div>
+      <div class="q-title">For a hospital interface that enables patients to monitor vital signs — oxygen levels, heart rate, pulse, and blood pressure — while also notifying doctors during critical conditions, explain the types of screen-based controls needed to ensure a user-friendly experience.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Introduction</div>
+    <p>A <span class="term">screen-based control</span> is a graphic object that represents the properties or operations of other objects. Controls include all specifiable aspects of a screen such as screen text, headings, and group boxes. In a hospital patient monitoring interface, the right selection of controls directly impacts patient safety — poor controls cause errors, slow response, and increase stress for both patients and doctors. The goal is a system that is <em>Effective, Efficient, Engaging, Error Tolerant, and Easy to Learn</em> (the 5Es of Usability).</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Core Principles of Controls</div>
+    <p>Before selecting controls, three fundamental principles must guide the design:</p>
+    <ul class="styled">
+      <li><strong>A control must look the way it works and work the way it looks</strong> — e.g., a critical alert button must look pressable (raised, 3D appearance).</li>
+      <li><strong>A control must be used exactly as its design plan</strong> — a blood pressure reading field should only display, never accidentally become editable.</li>
+      <li><strong>A control must be presented in a standard and consistent manner</strong> — all vital sign displays must use the same layout across the app.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Types of Screen-Based Controls for the Hospital Interface</div>
+
+    <p><strong>1. Progress Indicators (for real-time vitals display)</strong><br>
+    A <span class="term">Progress Indicator</span> is a rectangular bar that fills dynamically to show levels. For oxygen saturation (SpO₂) and blood pressure readings, vertical progress bars visually represent current values within a safe range. The bar fills from bottom to top; green indicates normal, red indicates critical — giving instant visual understanding. According to guidelines, it should include descriptive text placed <em>outside</em> the control bar.</p>
+
+    <p><strong>2. Static Text Fields / Read-Only Text Boxes (for displaying live readings)</strong><br>
+    <span class="term">Read-Only Text Boxes</span> display values like "Heart Rate: 72 bpm" and "SpO₂: 98%". Since patients cannot accidentally change these values, the box has no outline border (as per the rule: "display/read-only text boxes are presented on background without border"). Font should be large, in mixed-case, easy to read at a glance.</p>
+
+    <p><strong>3. Command Buttons (for doctor notification and emergency alerts)</strong><br>
+    <span class="term">Command Buttons</span> are rectangular controls with labels that cause immediate actions. The "Notify Doctor" and "Emergency Alert" buttons must:
+    <ul class="styled">
+      <li>Have a raised 3D appearance to show they are pressable.</li>
+      <li>Use large size (larger size = faster selection) for emergency access.</li>
+      <li>Be positioned at top-left (most important controls go top-left).</li>
+      <li>Provide immediate visual feedback — button moves/changes color when pressed.</li>
+      <li>Use keyboard equivalents (e.g., F1 for emergency).</li>
+      <li>Be kept to 6 or fewer buttons per window.</li>
+    </ul>
+    Critical destructive actions (e.g., "Dismiss All Alerts") should be separated from frequently used buttons to prevent accidental clicks.</p>
+
+    <p><strong>4. Sliders (for adjusting alert thresholds)</strong><br>
+    A <span class="term">Slider</span> is a scale with a draggable arm showing a continuous range. Doctors can use horizontal sliders to set safe ranges — e.g., adjusting the minimum acceptable SpO₂ threshold. The slider must clearly show low, intermediate, and high ends with scale markings. A paired numeric text box should display the exact value selected for precision.</p>
+
+    <p><strong>5. ToolTips and Balloon Tips (for guidance)</strong><br>
+    <span class="term">ToolTips</span> appear as small pop-up windows with descriptive text when the pointer hovers over a control. For unfamiliar medical controls, a tooltip saying "Current oxygen saturation level. Normal: 95–100%" reduces user anxiety. <span class="term">Balloon Tips</span> are used for non-critical notifications like "Battery low on sensor" — they appear adjacent to the item, display for a fixed time, and disappear automatically.</p>
+
+    <p><strong>6. Tabs (for organizing multiple patient data sections)</strong><br>
+    <span class="term">Tab Controls</span> create pages within a window. Tabs like "Vitals | History | Medication | Doctor Notes" organize the interface logically, reducing clutter. Labels must be centered, placed at the top of the control, and ordered logically (most important tab first, left to right).</p>
+
+    <p><strong>7. Drop-Down List Box (for selecting patient or ward)</strong><br>
+    When screen space is limited, a <span class="term">Drop-Down List Box</span> shows one item with a button that reveals a full list. Useful for selecting which patient's vitals to view. It conserves screen space while providing access to many options.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Flowchart — Control Interaction in Hospital Interface</div>
+    <div class="diagram">
+      <div class="diagram-title">Hospital Monitoring Interface — Control Flow</div>
+      <div class="flow">
+        <div class="flow-box accent">Patient Monitoring Screen Launched</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Read-Only Text Boxes display Live Vitals<br><small>(Heart Rate, SpO₂, BP, Pulse)</small></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box outline">Progress Indicators update in real-time<br><small>Green = Normal | Red = Critical</small></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box gold">Value exceeds threshold? → YES</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box accent">Balloon Tip Alert appears + Sound Feedback</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-row">
+          <div class="flow-box">COMMAND BUTTON:<br>"Notify Doctor"</div>
+          <div class="flow-box">COMMAND BUTTON:<br>"Emergency Alert"</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Visual Feedback: Button activates (depressed state)<br>ToolTip confirms action sent</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box outline">TABS: Switch to History / Medication / Notes</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-box-title">⚡ Exam-Ready Quick Points</div>
+    <ul>
+      <li>3 Principles: Look like it works, Used as planned, Presented consistently</li>
+      <li>Read-Only Text Boxes → no border, display-only vitals</li>
+      <li>Progress Indicators → bar fills bottom-to-top for SpO₂ / BP</li>
+      <li>Command Buttons → raised, large, max 6 per window, separated from destructive buttons</li>
+      <li>Sliders → threshold setting with paired numeric text box</li>
+      <li>ToolTips → hover info for unfamiliar controls</li>
+      <li>Balloon Tips → non-critical reminders (auto-dismiss)</li>
+      <li>Tabs → organize: Vitals | History | Medication | Notes</li>
+      <li>Drop-Down List → patient/ward selection in limited space</li>
+    </ul>
+  </div>
+
+  <div class="conclusion">
+    A well-designed hospital monitoring interface combines read-only display controls for accurate vital sign presentation, progress indicators for visual comprehension, large command buttons for quick emergency response, and organized tabs for navigational clarity — all governed by the three core principles of screen-based control design: look, use, and presentation consistency.
+  </div>
+</div>
+
+<!-- ==================== Q2 ==================== -->
+<div class="question-block" id="q2">
+  <div class="q-header">
+    <div class="q-badge">Q2</div>
+    <div>
+      <div class="marks-tag">10 Marks · KL6</div>
+      <div class="q-title">Given an example of a user interface with a main window and multiple sub-windows, analyze the factors that distinguish effective design from poor design. Suggest practical improvements that could transform it into a more efficient and user-friendly interface.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Introduction</div>
+    <p>A <span class="term">window</span> is a dedicated display area with its own characteristics, components, and operations. Windows have attracted designers because they allow presentation of different levels of information, multiple kinds of information, and enable users to perform more than one task simultaneously. However, poorly managed multi-window systems are one of the most common sources of user confusion and frustration.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Window Characteristics (What Makes a Window)</div>
+    <p>Every window — whether main or sub — possesses these properties:</p>
+    <ul class="styled">
+      <li><strong>Name/Title</strong> — allows the window to be identified</li>
+      <li><strong>Size</strong> — defined in height and width</li>
+      <li><strong>State</strong> — accessible/active or not accessible</li>
+      <li><strong>Visibility</strong> — the portion that can be seen</li>
+      <li><strong>Location</strong> — relative to the display boundary</li>
+      <li><strong>Presentation</strong> — arrangement in relation to other windows</li>
+      <li><strong>Management capabilities</strong> — resize, move, close, etc.</li>
+      <li><strong>Highlight</strong> — the part currently selected</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Analysis: Effective vs. Poor Window Design</div>
+    <table class="styled-table">
+      <tr>
+        <th>Design Factor</th>
+        <th>Poor Design ❌</th>
+        <th>Effective Design ✅</th>
+      </tr>
+      <tr>
+        <td><strong>Organization</strong></td>
+        <td>Too many sub-windows open simultaneously, cluttering the screen</td>
+        <td>Divide information into logical, meaningful units; present only what is necessary</td>
+      </tr>
+      <tr>
+        <td><strong>Title Bar</strong></td>
+        <td>Vague or missing titles — user cannot identify which window does what</td>
+        <td>Every window has a clear, descriptive title in the title bar</td>
+      </tr>
+      <tr>
+        <td><strong>Flow</strong></td>
+        <td>Sub-windows open randomly on screen with no logical order</td>
+        <td>Maintain top-to-bottom, left-to-right flow; prioritize most important info</td>
+      </tr>
+      <tr>
+        <td><strong>Information amount</strong></td>
+        <td>Too much information per window — user overwhelmed</td>
+        <td>Present all info necessary for ONE action or decision per window</td>
+      </tr>
+      <tr>
+        <td><strong>Control placement</strong></td>
+        <td>Buttons scattered randomly; OK/Cancel at top</td>
+        <td>Most important controls at top-left; command buttons centered horizontally at bottom</td>
+      </tr>
+      <tr>
+        <td><strong>Navigation</strong></td>
+        <td>User must move pointer excessively between main and sub-windows</td>
+        <td>Minimize cursor travel; align and group elements; use tab order</td>
+      </tr>
+      <tr>
+        <td><strong>Consistency</strong></td>
+        <td>Sub-windows have different fonts, colors, button positions</td>
+        <td>Consistent visual style, font, button location across all windows</td>
+      </tr>
+      <tr>
+        <td><strong>Scroll bars</strong></td>
+        <td>Horizontal scrolling forced; scroll bar position inconsistent</td>
+        <td>Vertical scroll bar on right, horizontal at bottom; prefer vertical scrolling</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Practical Improvements</div>
+    <p><strong>1. Apply the "Attraction of Windows" principle</strong> — sub-windows should be used only for: presenting different levels of information, monitoring, performing more than one task, or reminding. Unnecessary sub-windows should be eliminated.</p>
+    <p><strong>2. Use Tabs instead of multiple sub-windows</strong> — when information can be organized into sections, tab controls (with labels at top, pages of equal size, logically ordered) are far more efficient than spawning multiple floating windows.</p>
+    <p><strong>3. Group related controls</strong> — use Group Boxes (rectangular frames with optional captions) to visually relate controls within each sub-window. This reduces visual clutter and aids comprehension.</p>
+    <p><strong>4. Apply proper alignment and balance</strong> — create groupings; align screen elements; provide three-dimensional appearance (raised buttons look pressable; recessed fields look editable). Balance guides the user's eye naturally.</p>
+    <p><strong>5. Position command buttons correctly</strong> — for exiting dialogs (OK, Cancel), position centered and aligned horizontally at the bottom. For invoking features, position centered vertically on the right side.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Flowchart — Main Window + Sub-Window Interaction</div>
+    <div class="diagram">
+      <div class="diagram-title">Effective Window Management Flow</div>
+      <div class="flow">
+        <div class="flow-box accent">Main Window Opens (Full Screen)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">User Action Triggers Sub-Window<br><small>(Dialog / Form / Detail View)</small></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box outline">Sub-Window Checks:<br>Title? ✓ | Visible? ✓ | Accessible? ✓</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-row">
+          <div class="flow-box">Information organized<br>logically (top→bottom)</div>
+          <div class="flow-box">Controls placed<br>top-left to bottom-right</div>
+          <div class="flow-box">Command buttons<br>at bottom, centered</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box gold">User completes task → Sub-Window Closes</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Main Window regains focus</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-box-title">⚡ Exam-Ready Quick Points</div>
+    <ul>
+      <li>Window characteristics: Title, Size, State, Visibility, Location, Presentation, Management, Highlight</li>
+      <li>Attraction of Windows: Multiple tasks, monitoring, different info levels, reminding</li>
+      <li>Poor design: clutter, no titles, inconsistency, excessive scrolling</li>
+      <li>Good design: one task per window, consistent layout, grouped controls</li>
+      <li>Tabs replace multiple sub-windows when info can be organized in sections</li>
+      <li>Most important controls → top-left; command buttons → bottom-center</li>
+      <li>Group Boxes visually relate controls within a window</li>
+      <li>Maintain top-to-bottom, left-to-right information flow</li>
+    </ul>
+  </div>
+
+  <div class="conclusion">
+    The difference between effective and poor multi-window design lies in organization, consistency, and control placement. A well-designed system presents the right amount of information per window, uses group boxes for visual clarity, and positions controls logically — transforming a confusing multi-window system into an efficient, navigable workspace.
+  </div>
+</div>
+
+<!-- ==================== Q3 ==================== -->
+<div class="question-block" id="q3">
+  <div class="q-header">
+    <div class="q-badge">Q3</div>
+    <div>
+      <div class="marks-tag">10 Marks · KL6</div>
+      <div class="q-title">Define what constitutes a feedback and guidance system in UI design. Using two contrasting game examples — one lacking clear instructions and another with effective guidance — highlight the importance of such systems and propose enhancements for the weaker design.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Introduction</div>
+    <p>A <span class="term">Feedback and Guidance System</span> in UI design refers to all mechanisms through which the system communicates its state, response to user actions, and provides assistance for task completion. The system must "match the speed of human thought processes" — if feedback is too slow, too fast, or absent, users experience stress, confusion, and abandonment. Games are an ideal case study because they demand continuous, clear guidance to keep users engaged.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Components of Feedback in UI Design</div>
+    <p><strong>1. Response Time (Feedback Speed)</strong> — the system must respond at the right speed:</p>
+    <ul class="styled">
+      <li><strong>Less than 1–2 seconds</strong>: When continuity of thinking is required (e.g., clicking a card in a matching game)</li>
+      <li><strong>2 to 4 seconds</strong>: When human task closures exist and moderate memory requirements are imposed</li>
+      <li><strong>4–15 seconds</strong>: Acceptable for major task closures with minimal memory requirements</li>
+      <li><strong>More than 15 seconds</strong>: Only when user is free to do other things</li>
+    </ul>
+    <div class="highlight-box">Key Insight: <strong>Constant delays are preferable to variable delays</strong> — unpredictable response times cause more frustration than consistently slow responses.</div>
+
+    <p><strong>2. Types of Guidance and Assistance</strong></p>
+    <ul class="styled">
+      <li><strong>Instructions/Prompting</strong> — proactive guidance shown before or during a task</li>
+      <li><strong>Help Facility</strong> — on-demand assistance the user can request</li>
+      <li><strong>Contextual Help</strong> — help relevant to the current screen or action</li>
+      <li><strong>Task-Oriented Help</strong> — guidance based on what the user is trying to accomplish</li>
+      <li><strong>Wizards</strong> — step-by-step guides for complex tasks</li>
+      <li><strong>Hints or Tips</strong> — a command button labeled "Hints" providing 2–3 important, context-specific points</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Contrasting Game Examples</div>
+
+    <p><strong>Game A (Poor Guidance) — "Mystery Dungeon" (hypothetical)</strong><br>
+    The game starts immediately without any tutorial, instructions, or prompting. Players must figure out controls, objectives, and rules through trial and error. When actions fail, there is no error message or helpful prompt — just a silent failure. The response time to button presses is variable (sometimes 0.5s, sometimes 4s), creating uncertainty. No "Hints" button exists. Users quit out of frustration — a classic example of <em>UI abandonment due to poor guidance</em>.</p>
+
+    <p><strong>Game B (Effective Guidance) — "Card Match Master" (hypothetical)</strong><br>
+    The game opens with a Wizard-style introduction: "Welcome! In this game, flip two cards to find a match. You have 60 seconds!" It uses:
+    <ul class="styled">
+      <li>ToolTips on each card: "Click to flip!"</li>
+      <li>Balloon Tips: "Great job! 3 pairs found!" for encouragement</li>
+      <li>Consistent response time (&lt;1 second) for every card flip</li>
+      <li>Progress Indicator showing time remaining</li>
+      <li>A "Hints" button offering tips: "Start from corners to reduce memory load"</li>
+      <li>Sound feedback when a correct match is found</li>
+    </ul>
+    </p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Proposed Enhancements for Game A (Weak Design)</div>
+    <ol class="styled">
+      <li><strong>Add a Wizard tutorial</strong> at game start: 3–4 simple screens explaining controls, objective, and scoring — using conversational language ("Which direction do you want to move?").</li>
+      <li><strong>Implement ToolTips</strong> on all interactive elements, appearing after a short time-out.</li>
+      <li><strong>Fix response time</strong>: Ensure all interactions respond within 1–2 seconds. Use a loading animation/Progress Indicator if processing takes longer.</li>
+      <li><strong>Add error prevention</strong>: Before a destructive action (like resetting the game), show a confirmation dialog. The default button should be "Cancel" for destructive actions.</li>
+      <li><strong>Provide a Hints button</strong> with 2–3 contextual tips relevant to the current level.</li>
+      <li><strong>Use sound feedback</strong> — a positive sound for correct moves, a soft error tone for wrong moves (blinking for attention is also effective for critical events).</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Flowchart — Feedback System in a Game Interface</div>
+    <div class="diagram">
+      <div class="diagram-title">Feedback & Guidance Flow — Card Game Example</div>
+      <div class="flow">
+        <div class="flow-box accent">Game Starts → Wizard Tutorial (3 screens)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Player action: Clicks a card</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box gold">System Response &lt; 1 second? → YES ✓ / NO → Show loading animation</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box outline">Card flips → Visual Feedback (3D animation)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-row">
+          <div class="flow-box accent">Match Found!<br>Sound + Balloon Tip: "Great!"</div>
+          <div class="flow-box">No Match<br>Cards flip back + ToolTip hint</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Progress Indicator updates (Time / Pairs left)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Game End → Summary screen with "Play Again?" button</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-box-title">⚡ Exam-Ready Quick Points</div>
+    <ul>
+      <li>Response time: &lt;1–2s (continuity), 2–4s (task closures), 4–15s (major closures)</li>
+      <li>Constant delays &gt; variable delays (less frustrating)</li>
+      <li>Types of guidance: Instructions, Help, Contextual Help, Task Help, Wizards, Hints/Tips</li>
+      <li>ToolTips: small pop-up, no label controls, appears on hover</li>
+      <li>Balloon Tips: non-critical reminders, auto-dismiss, max 100 chars</li>
+      <li>Wizards: complex tasks, series of screens, conversational language</li>
+      <li>Hints: 2–3 important points, button labeled "Hints", placed near relevant control</li>
+      <li>Poor game design: No tutorial, silent failures, variable response time</li>
+      <li>Good game design: Wizard intro, ToolTips, consistent feedback, sound</li>
+    </ul>
+  </div>
+
+  <div class="conclusion">
+    A feedback and guidance system is the communicative backbone of any UI. Games without such systems frustrate and lose users within minutes. By implementing wizard tutorials, tooltips, consistent response times, and progress indicators — even the weakest game interface can be transformed into an engaging, user-friendly experience that educates while entertaining.
+  </div>
+</div>
+
+<!-- ==================== Q4 ==================== -->
+<div class="question-block" id="q4">
+  <div class="q-header">
+    <div class="q-badge">Q4</div>
+    <div>
+      <div class="marks-tag">10 Marks · KL6</div>
+      <div class="q-title">In the context of an e-commerce website interface, outline the requirements for designing effective menus and navigation systems. Discuss how elements such as structure, functionality, content organization, formatting, wording, and selection of menu options should be arranged.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Introduction</div>
+    <p>A <span class="term">Menu</span> in UI design is a list of operations, choices, or options from which a user selects to perform an action or navigate the system. In an e-commerce website (such as an online shopping platform), menus and navigation are the primary pathways through which users discover products, make purchases, and resolve issues. Poorly designed navigation is one of the leading causes of cart abandonment and user frustration. Effective menu design requires careful attention to structure, formatting, content, and wording.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">1. Structure of Menus</div>
+    <p>The menu structure must reflect the user's mental model of the e-commerce site:</p>
+    <ul class="styled">
+      <li><strong>Top Navigation Bar (Global Navigation)</strong>: Provide global navigation elements at the page top — e.g., Home | Categories | Deals | Cart | Account. These must be visible on every page.</li>
+      <li><strong>Left-side Navigation (Local/Topical)</strong>: Provide local or topical navigation on the left side for category filtering (e.g., "Electronics → Mobiles → Under ₹10,000").</li>
+      <li><strong>Secondary Navigation (Optional Right Side)</strong>: Recommendations, recently viewed, sponsored items.</li>
+      <li><strong>Footer Navigation</strong>: Repeat important global links (Help, Returns, About) at the bottom of long pages.</li>
+      <li><strong>Breadcrumb Navigation</strong>: Show the user's current position — "Home &gt; Electronics &gt; Mobiles" — to prevent disorientation.</li>
+    </ul>
+    <div class="highlight-box"><strong>Key Rule:</strong> Never create pages without navigational options. Always allow users to return to the homepage or a previous state.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">2. Functionality of Menus</div>
+    <ul class="styled">
+      <li><strong>Drop-Down / Pop-Up List Boxes</strong>: Use for category selection (e.g., "Sort By: Price Low to High"). These conserve screen space while providing many options. Show 6–8 items without scrolling; provide scrolling for larger lists.</li>
+      <li><strong>Combo Boxes</strong>: Use for the search bar — users can either type a product name or select from recent searches. As text is typed, the list scrolls to the nearest match.</li>
+      <li><strong>Radio Buttons</strong>: Use for mutually exclusive filter options (e.g., "Rating: ★★★★☆" — only one rating can be selected at a time). Maximum 8 choices.</li>
+      <li><strong>Check Boxes</strong>: Use for non-exclusive filters (e.g., selecting multiple brands simultaneously — "Samsung ☑ Apple ☑ OnePlus ☑").</li>
+      <li><strong>Tabs</strong>: Organize product pages — "Description | Specifications | Reviews | Q&amp;A".</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">3. Content Organization</div>
+    <p>Organize menu items in ways that match the user's expectations:</p>
+    <ul class="styled">
+      <li><strong>Logical grouping</strong>: Group related items — "Men's Clothing | Women's Clothing | Kids' Clothing" rather than mixing categories.</li>
+      <li><strong>Priority ordering</strong>: Place most frequently used options first. For left-to-right menus, put most frequent actions to the left.</li>
+      <li><strong>Hierarchical organization</strong>: Present general information before specific — "Electronics → Phones → Android → Under ₹15,000".</li>
+      <li><strong>Search facility</strong>: The homepage must include a search facility for direct product lookup.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">4. Formatting Guidelines</div>
+    <ul class="styled">
+      <li>Use consistent fonts (mixed case, sentence style) across all menu items.</li>
+      <li>Clearly differentiate visited/non-visited links (visited links appear in a different color).</li>
+      <li>Use visual separators between unrelated menu groups.</li>
+      <li>For web pages spanning more than one screen, repeat navigation buttons at both top and bottom.</li>
+      <li>Unavailable menu options should be grayed/dimmed — never hidden completely.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">5. Wording of Menu Options</div>
+    <ul class="styled">
+      <li>Use short, familiar words — "Cart" not "Purchase Repository".</li>
+      <li>Use positive terms — "Add to Cart" not "Don't Skip This".</li>
+      <li>Use simple action words — "Buy Now", "View Details", "Track Order".</li>
+      <li>Avoid jargon, abbreviations, and acronyms.</li>
+      <li>Use consistent words throughout — if it's called "Cart" on one page, don't call it "Basket" on another.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">6. Menu Option Selection Guidelines</div>
+    <ul class="styled">
+      <li>Display as many options as possible — people tend to select from options first presented; rarely do they scroll for hidden options.</li>
+      <li>Reduce the number of "clicks" — fewer actions to reach a product = better conversion.</li>
+      <li>Choose familiar controls — radio buttons for exclusive choices, check boxes for multiple selections, drop-downs for large lists.</li>
+      <li>Making all options always visible enhances performance; requiring extra actions to reveal options slows performance.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Flowchart — E-Commerce Navigation System</div>
+    <div class="diagram">
+      <div class="diagram-title">E-Commerce Menu & Navigation Design Flow</div>
+      <div class="flow">
+        <div class="flow-box accent">Homepage (Global Nav at Top)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-row">
+          <div class="flow-box">Search Bar (Combo Box)</div>
+          <div class="flow-box">Category Menu (Drop-Down)</div>
+          <div class="flow-box">Cart / Account (Command Buttons)</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box outline">Category Page<br><small>Left: Filters (Checkboxes + Radio Buttons)</small></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Product Listing → Breadcrumb: Home &gt; Category &gt; Sub</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box gold">Product Page → Tabs: Description | Reviews | Q&amp;A</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box accent">"Add to Cart" / "Buy Now" (Command Buttons)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Checkout → Footer repeats: Help | Returns | Contact</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-box-title">⚡ Exam-Ready Quick Points</div>
+    <ul>
+      <li>Global nav at top, local/topical on left, optional secondary on right</li>
+      <li>Always have nav options; never orphan pages; repeat links at page bottom</li>
+      <li>Drop-down list → category/sort (space-saving, large lists)</li>
+      <li>Combo box → search bar (type or select)</li>
+      <li>Radio buttons → exclusive filters (1 of N); Check boxes → multi-select filters</li>
+      <li>Tabs → product details pages (Description | Specs | Reviews)</li>
+      <li>Words: short, familiar, consistent, positive action verbs</li>
+      <li>Visited links must be visually distinguished</li>
+      <li>More visible options = better performance (reduce hidden scrolling)</li>
+      <li>Priority: most used options first (left to right, top to bottom)</li>
+    </ul>
+  </div>
+
+  <div class="conclusion">
+    Effective e-commerce navigation requires a three-level structure (global, local, secondary), appropriate control types for filtering and searching, clear and consistent wording, and logical content organization. By following these principles, designers can minimize clicks, reduce frustration, and significantly improve conversion rates.
+  </div>
+</div>
+
+<!-- ==================== Q5 ==================== -->
+<div class="question-block" id="q5">
+  <div class="q-header">
+    <div class="q-badge">Q5</div>
+    <div>
+      <div class="marks-tag">10 Marks · KL6</div>
+      <div class="q-title">For an online recruitment portal, identify and explain the key human factors that must be considered during UI design. Illustrate how each factor contributes to improving user experience.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Introduction</div>
+    <p>UI design is fundamentally <em>people-oriented</em>. The goal of understanding human factors is stated clearly: "to create a truly usable system, understand how people interact with computers, understand the human characteristics important in design, and identify the user's level of knowledge, experience, and psychological characteristics." For a recruitment portal used by job seekers, HR managers, and recruiters — each group brings different human factors that must be accommodated.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Human Factor 1: Knowledge and Experience</div>
+    <p>Users of a recruitment portal range widely in computer literacy:</p>
+    <ul class="styled">
+      <li><strong>Expert users</strong>: Highly technical recruiters who prefer keyboard shortcuts and direct navigation</li>
+      <li><strong>Casual users</strong>: Moderate experience — HR managers who use the system occasionally</li>
+      <li><strong>Novice users</strong>: First-time job seekers with no system experience</li>
+    </ul>
+    <p><strong>UX Contribution</strong>: Design a tiered interface — a simple "Guided Mode" with wizard-based application forms for novices, and an "Expert Mode" with keyboard accelerators and bulk actions for power users. Consider typing skill — unskilled users prefer mouse-driven selection (radio buttons, drop-downs) over text entry.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Human Factor 2: Tasks and Needs</div>
+    <ul class="styled">
+      <li><strong>Type of use</strong>: Mandatory (HR must use it daily) vs. Discretionary (job seekers use it occasionally or once-in-a-lifetime)</li>
+      <li><strong>Frequency of use</strong>: Recruiters use it daily (continual); job seekers may use it once per job search</li>
+      <li><strong>Task importance</strong>: High — a missed application or overlooked candidate has significant consequences</li>
+      <li><strong>Task structure</strong>: Job application is repetitive and predictable; recruitment pipeline review is more variable</li>
+    </ul>
+    <p><strong>UX Contribution</strong>: For frequent recruiters, provide keyboard accelerators and saved searches. For one-time job seekers, provide clear instructions and wizard-based application flows. Auto-save should be implemented for all form data to prevent loss.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Human Factor 3: Psychological Characteristics</div>
+    <ul class="styled">
+      <li><strong>Attitude &amp; Motivation</strong>: Job seekers may have high anxiety (fear of rejection); positive UI language reduces stress</li>
+      <li><strong>Patience</strong>: Impatient users will abandon a slow-loading or confusing application form</li>
+      <li><strong>Expectations</strong>: Users expect the portal to work like LinkedIn or Naukri — familiar patterns reduce learning time</li>
+      <li><strong>Cognitive Style</strong>: Some users think spatially (prefer visual dashboards); others are verbal (prefer text lists)</li>
+    </ul>
+    <p><strong>UX Contribution</strong>: Use progress indicators during uploads ("Your resume is uploading... 70% complete"). Use positive language — "You're almost done! Just 2 more steps." Provide both list view and card view for job listings to support different cognitive styles.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Human Factor 4: Physical Characteristics</div>
+    <ul class="styled">
+      <li><strong>Age</strong>: Senior job seekers (50+) need larger fonts, larger click targets, and no double-click requirements</li>
+      <li><strong>Gender</strong>: Gender-neutral language and design reduces alienation</li>
+      <li><strong>Handedness</strong>: Left-handed users benefit from customizable mouse settings and keyboard-driven navigation</li>
+      <li><strong>Disabilities</strong>: Blindness, color blindness, motor handicaps must be accommodated</li>
+    </ul>
+    <p><strong>UX Contribution</strong>: For senior users: 14+ point fonts, large form fields, no pull-down menus, minimize scrolling. For blind users: screen reader support, alt text on all images. For motor disabilities: keyboard-only navigation and large click targets.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Human Factor 5: Perception and Mental Models</div>
+    <p>Human perception follows Gestalt principles — proximity, similarity, closure, continuity, unity, and balance. A <span class="term">Mental Model</span> is a person's internal representation of how a system works.</p>
+    <p><strong>UX Contribution</strong>: Group related fields together (proximity) — personal info fields in one section, work experience in another. Use consistent colors for similar actions (similarity). The portal should match the user's mental model of a job application process: Personal Details → Upload Resume → Select Jobs → Submit. Violating this order confuses users.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Human Factor 6: Human Interaction Speeds</div>
+    <ul class="styled">
+      <li><strong>Reading speed</strong>: Average adult reads 250–300 words per minute on paper; ~180 words/minute on screen</li>
+      <li><strong>Typing speed</strong>: Average 60–70 words per minute; fast typists prefer text fields; slow typists prefer selection controls</li>
+      <li><strong>Listening/Speaking</strong>: 150–160 words/minute comfortably heard; useful for voice-enabled portal features</li>
+    </ul>
+    <p><strong>UX Contribution</strong>: Write all UI text at a reading level below the intended audience. Auto-complete and aided entry (absorbing unnecessary keystrokes) reduces keying load. Provide voice input options for accessibility.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Flowchart — Human Factors in Recruitment Portal UX</div>
+    <div class="diagram">
+      <div class="diagram-title">Human Factors → UX Design Mapping</div>
+      <div class="flow">
+        <div class="flow-box accent">Identify User Group<br><small>Novice Seeker | Expert Recruiter | HR Manager</small></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-row">
+          <div class="flow-box">Knowledge &amp; Experience<br>→ Wizard vs Expert Mode</div>
+          <div class="flow-box">Tasks &amp; Needs<br>→ Frequency-based design</div>
+          <div class="flow-box">Psychological<br>→ Positive language, patience</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-row">
+          <div class="flow-box">Physical<br>→ Age, disability accommodations</div>
+          <div class="flow-box">Perception<br>→ Grouping, Gestalt principles</div>
+          <div class="flow-box">Speed<br>→ Auto-complete, aided entry</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box gold">Usable System: Effective · Efficient · Engaging · Error-Tolerant · Easy to Learn</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-box-title">⚡ Exam-Ready Quick Points</div>
+    <ul>
+      <li>Human factors: Knowledge/Experience, Tasks/Needs, Psychological, Physical, Perception, Speed</li>
+      <li>Expert users → keyboard shortcuts; Novice users → wizard, mouse-driven</li>
+      <li>Mandatory vs. discretionary use affects design approach</li>
+      <li>Attitude, patience, expectations, cognitive style → psychological characteristics</li>
+      <li>Age → large fonts, no double-click, no drop-downs for seniors</li>
+      <li>Gestalt: proximity (grouping), similarity (color), closure, continuity, balance</li>
+      <li>Mental model: match user's expectation of task flow</li>
+      <li>Reading speed: ~180 wpm on screen; write below audience's level</li>
+      <li>Performance load: reduce cognitive load (mental effort) and kinematic load (physical effort)</li>
+    </ul>
+  </div>
+
+  <div class="conclusion">
+    A recruitment portal that ignores human factors will frustrate novice job seekers, slow down experienced recruiters, and exclude users with disabilities. By designing for the full spectrum of human knowledge, psychological state, physical characteristics, and interaction speed, the portal becomes a genuinely usable system that serves its purpose effectively for all users.
+  </div>
+</div>
+
+<!-- ==================== Q6 ==================== -->
+<div class="question-block" id="q6">
+  <div class="q-header">
+    <div class="q-badge">Q6</div>
+    <div>
+      <div class="marks-tag">10 Marks · KL6</div>
+      <div class="q-title">Using a video streaming platform as an example, describe how screen elements should be organized and presented for optimal usability across both desktop and mobile devices. Highlight the differences in layout and design considerations between the two platforms.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Introduction</div>
+    <p><span class="term">Organization and Layout</span> refers to the arrangement of screen elements to encourage accurate information comprehension and control execution. The goal is to organize for meaningfulness and efficiency: creating groupings, providing alignment and balance, and guiding the user's eye naturally through the interface. For a video streaming platform (like Netflix or Hotstar), the same content must be made accessible and enjoyable on a 27-inch desktop monitor and a 5.5-inch mobile screen — requiring fundamentally different layout strategies.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">General Principles of Organization and Layout</div>
+    <ul class="styled">
+      <li><strong>Amount of information</strong>: Too little is inefficient; too much is confusing. Present all information necessary for one decision on one screen.</li>
+      <li><strong>Organization and flow</strong>: Divide information into logical units, ordered by user expectations, sequentially guiding the eye.</li>
+      <li><strong>Control placement</strong>: Most important and frequently used controls at top-left. Maintain top-to-bottom, left-to-right flow.</li>
+      <li><strong>Navigation</strong>: Require minimal cursor/pointer travel; minimize hand movement between keyboard and mouse.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Desktop Layout — Video Streaming Platform</div>
+    <p>A desktop display offers generous real estate, enabling a rich, multi-region layout:</p>
+    <ul class="styled">
+      <li><strong>Top Navigation Bar</strong>: Global navigation — Logo | Browse | Search (Combo Box) | Notifications | Profile (Drop-Down)</li>
+      <li><strong>Hero Section</strong>: Large featured content banner at the top; most important element placed prominently at top-left</li>
+      <li><strong>Horizontal Content Rows</strong>: "Continue Watching," "Trending Now," "Recommended for You" — each row is a horizontally scrollable list of thumbnails</li>
+      <li><strong>Sidebar (optional)</strong>: Genre filters using check boxes or radio buttons</li>
+      <li><strong>Footer</strong>: Help, Legal, Language selector (Drop-Down)</li>
+    </ul>
+    <p>On desktop, hover-based interactions (ToolTips, preview cards on hover) work well. Users can see 5–6 thumbnails per row without scrolling. Keyboard navigation using Tab order is critical for accessibility.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Mobile Layout — Video Streaming Platform</div>
+    <p>Mobile design demands a radically different approach — fluid layout, minimal scrolling, and touch-optimized controls:</p>
+    <ul class="styled">
+      <li><strong>Top Bar (Minimal)</strong>: Logo + Search icon + Profile icon only — no expanded text menu</li>
+      <li><strong>Bottom Navigation Bar</strong>: Home | Search | Downloads | Profile — the 4 most critical actions as large tap targets</li>
+      <li><strong>Vertical Scrolling List</strong>: Content shown in vertically scrollable rows (1–2 thumbnails visible at a time)</li>
+      <li><strong>No hover interactions</strong>: Touch has no hover state; all interactions must be tap-based</li>
+      <li><strong>Large tap targets</strong>: Minimum 44×44 pixels; avoid double-taps</li>
+      <li><strong>Simplified search</strong>: Full-screen search overlay instead of inline combo box</li>
+    </ul>
+    <div class="highlight-box">Key Principle: Use <strong>fluid layout (not fixed)</strong>. Specify an image-safe area. Design for different platforms and screens.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Comparison Table: Desktop vs. Mobile Design</div>
+    <table class="styled-table">
+      <tr>
+        <th>Design Element</th>
+        <th>Desktop</th>
+        <th>Mobile</th>
+      </tr>
+      <tr>
+        <td><strong>Navigation</strong></td>
+        <td>Top horizontal menu bar, drop-downs</td>
+        <td>Bottom tab bar, hamburger menu</td>
+      </tr>
+      <tr>
+        <td><strong>Content density</strong></td>
+        <td>5–6 thumbnails per row visible</td>
+        <td>1–2 thumbnails visible, vertical scroll</td>
+      </tr>
+      <tr>
+        <td><strong>Interaction</strong></td>
+        <td>Hover states, right-click, keyboard shortcuts</td>
+        <td>Tap, swipe, pinch-to-zoom (no hover)</td>
+      </tr>
+      <tr>
+        <td><strong>Search</strong></td>
+        <td>Inline combo box in header</td>
+        <td>Full-screen search overlay</td>
+      </tr>
+      <tr>
+        <td><strong>Typography</strong></td>
+        <td>Smaller text acceptable (viewed from distance)</td>
+        <td>12–14pt minimum; sans-serif fonts</td>
+      </tr>
+      <tr>
+        <td><strong>Layout type</strong></td>
+        <td>Multi-column grid</td>
+        <td>Single-column, fluid</td>
+      </tr>
+      <tr>
+        <td><strong>Video player controls</strong></td>
+        <td>Full toolbar: Play, Pause, Seek, Volume, Subtitles, Fullscreen</td>
+        <td>Simplified: Play/Pause center, seek bar, fullscreen</td>
+      </tr>
+      <tr>
+        <td><strong>Scroll direction</strong></td>
+        <td>Both horizontal and vertical rows</td>
+        <td>Primarily vertical; avoid horizontal</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Flowchart — Screen Organization for Streaming Platform</div>
+    <div class="diagram">
+      <div class="diagram-title">Responsive Layout Decision Flow</div>
+      <div class="flow">
+        <div class="flow-box accent">User Opens Streaming App</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box gold">Platform Detected: Desktop or Mobile?</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-row">
+          <div class="flow-box">DESKTOP:<br>Multi-column grid<br>Top nav bar<br>Hover interactions<br>5–6 thumbnails/row</div>
+          <div class="flow-box">MOBILE:<br>Single-column fluid<br>Bottom tab bar<br>Tap interactions<br>1–2 thumbnails/row</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box outline">Both: Top-left placement for most used controls<br>Progress Indicator for loading<br>ToolTips (desktop) / Labels (mobile)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Content selected → Video player launches<br>Media Controls: Play | Pause | Stop | Rewind | Fast Fwd | Volume</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-box-title">⚡ Exam-Ready Quick Points</div>
+    <ul>
+      <li>General: too little = inefficient, too much = confusing; one decision per screen</li>
+      <li>Desktop: multi-column grid, top nav, hover states, 5–6 thumbnails per row</li>
+      <li>Mobile: fluid single-column, bottom tab bar, tap-only, large targets (44×44px)</li>
+      <li>Most important controls: top-left on both platforms</li>
+      <li>Fluid layout (not fixed) for responsive design</li>
+      <li>No horizontal scrolling on mobile; vertical preferred</li>
+      <li>Media controls must include: Play, Pause, Stop, Rewind, Fast Forward, Volume</li>
+      <li>Minimize pointer/cursor travel; minimize hand switching (keyboard↔mouse)</li>
+      <li>Accessibility: keyboard Tab order (desktop), voice controls (mobile)</li>
+    </ul>
+  </div>
+
+  <div class="conclusion">
+    Optimal screen organization for a streaming platform requires platform-specific strategies while maintaining the core principles: logical content grouping, top-left priority placement, and minimal navigation effort. Desktop designs leverage hover and multi-column grids; mobile designs rely on fluid layouts, touch targets, and bottom navigation — together creating a seamless cross-platform experience.
+  </div>
+</div>
+
+<!-- ==================== Q7 ==================== -->
+<div class="question-block" id="q7">
+  <div class="q-header">
+    <div class="q-badge">Q7</div>
+    <div>
+      <div class="marks-tag">10 Marks · KL6</div>
+      <div class="q-title">Explain why iterative evaluation in UI design emphasizes "test, test, and retest" rather than stopping at a single cycle of testing and retesting. Additionally, describe how techniques like heuristic evaluation and cognitive walkthrough play a vital role in the testing process.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Introduction</div>
+    <p>Usability testing is defined as the systematic evaluation of a UI to measure how well users can perform tasks with effectiveness, efficiency, and satisfaction. The principle of "Test, Test, and Retest" recognizes that no design is perfect in the first iteration, and that different types of problems surface at different stages of development. As the course materials state: "Nobody ever gets it right the first time" and "Problems found late are more difficult and expensive to fix."</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Why Single-Cycle Testing is Insufficient</div>
+    <p>A single round of testing has several critical limitations:</p>
+    <ul class="styled">
+      <li><strong>Developers and users possess different mental models</strong> — what seems obvious to a developer is often confusing to a user. One round of testing may expose developer-perspective issues but miss user-perspective failures.</li>
+      <li><strong>Developer's intuitions are not always correct</strong> — assumptions made during design may be completely wrong when real users interact with the system.</li>
+      <li><strong>There is no average user</strong> — each test reveals different problems from different types of users (novice vs. expert, young vs. senior).</li>
+      <li><strong>It is impossible to predict usability from appearance</strong> — a screen that looks clean may still be unusable in practice.</li>
+      <li><strong>Design standards and guidelines are not sufficient alone</strong> — following guidelines doesn't guarantee usability; only actual user testing can confirm it.</li>
+      <li><strong>Products always have system-level inconsistencies</strong> — these often only become apparent after multiple testing cycles.</li>
+    </ul>
+    <div class="highlight-box">The fix cycle: <strong>Analyze → Modify Prototype → Test Again → Analyze → Modify → Test Again</strong>. Each cycle addresses different problems at different levels of severity.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Types of Evaluations in the Iterative Process</div>
+    <ul class="styled">
+      <li><strong>Exploratory Evaluations</strong>: Early stage — explore prototype design features, gather feedback on preliminary designs, verify assumptions from requirements.</li>
+      <li><strong>Assessment Evaluations</strong>: Mid stage — establish how well user tasks are supported, determine what usability problems exist.</li>
+      <li><strong>Comparative Evaluations</strong>: Compare two or more design alternatives.</li>
+      <li><strong>Validation Evaluations</strong>: Final stage — ascertain whether usability objectives are actually achieved.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Heuristic Evaluation</div>
+    <p>A <span class="term">Heuristic Evaluation</span> is "a detailed evaluation of a system by interface design specialists to identify problems." It is applied <em>early in the design process</em> to catch simpler problems cheaply and quickly.</p>
+    <p><strong>Process</strong>:</p>
+    <ol class="styled">
+      <li>Use 3–5 expert evaluators (experienced, familiar with the project)</li>
+      <li>Each evaluator reviews the system independently</li>
+      <li>Evaluator makes at least two passes through the system</li>
+      <li>Problems are matched against a heuristics checklist (e.g., "Speak the user's language," "Be consistent," "Minimize memory load," "Build flexible systems")</li>
+      <li>A debriefing session assembles a composite problem list with severity ratings</li>
+      <li>A correction program is developed based on the analysis</li>
+    </ol>
+    <p><strong>Advantages</strong>: Easy, low cost, doesn't waste user time, identifies many problems.<br>
+    <strong>Disadvantage</strong>: Evaluators may miss structural problems; doesn't systematically generate solutions.</p>
+    <p><strong>Possible Web Page Heuristics</strong> include: speak the user's language, be consistent, minimize memory load, build flexible and efficient systems, design aesthetic and minimalist screens, use chunking, provide progressive levels of detail, give navigational feedback, don't lie to the user.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Cognitive Walkthrough</div>
+    <p>A <span class="term">Cognitive Walkthrough</span> is "a review of the interface in the context of tasks users perform." It evaluates whether a user can learn to use a system through exploration (not just formal instruction). Sessions are limited to 60–90 minutes.</p>
+    <p><strong>Process</strong>:</p>
+    <ol class="styled">
+      <li>Prepare: description of proposed users, specific tasks, and list of correct actions</li>
+      <li>Assign developer roles: Scribe (records results) and Facilitator (keeps evaluation moving)</li>
+      <li>Start with simple tasks; review several core or representative tasks</li>
+      <li>Don't demand solutions during the session — just identify problems</li>
+    </ol>
+    <p><strong>Advantages</strong>: Allows clear evaluation of task flow early in design; no functioning prototype needed; low cost; can evaluate alternate solutions; more structured than heuristic evaluation.<br>
+    <strong>Disadvantage</strong>: Tedious; may miss general and recurring inconsistency problems.</p>
+    <p><strong>Key insight</strong>: "Heuristic reviews should be applied first or early in the design process to identify simpler problems. Usability testing should be applied later to identify more complex problems."</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Flowchart — Iterative Testing Cycle</div>
+    <div class="diagram">
+      <div class="diagram-title">Test → Modify → Retest Cycle</div>
+      <div class="flow">
+        <div class="flow-box accent">Phase 1: Exploratory<br>→ Heuristic Evaluation (3–5 Experts)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Identify simple problems → Modify Prototype</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box outline">Phase 2: Assessment<br>→ Cognitive Walkthrough (Developers + Tasks)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Identify task flow problems → Modify Prototype</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box gold">Phase 3: Usability Test<br>(Real users, real tasks, real environment)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Compile data → Sort by priority/frequency → Fix → RETEST</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box outline">Phase 4: Validation<br>→ Are usability objectives achieved? YES → Launch</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Post-Launch: Interviews, Surveys, Support logs, User performance logging</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-box-title">⚡ Exam-Ready Quick Points</div>
+    <ul>
+      <li>Why retest: No average user; developer ≠ user mental model; appearance ≠ usability</li>
+      <li>Late fixes are expensive; early testing saves cost and embarrassment</li>
+      <li>4 evaluation types: Exploratory → Assessment → Comparative → Validation</li>
+      <li>Heuristic: 3–5 experts, 2 passes, match to heuristics list, debriefing, severity ratings</li>
+      <li>Cognitive Walkthrough: task flow review, no prototype needed, 60–90 min, structured</li>
+      <li>Heuristic = early (simple problems); Usability test = later (complex problems)</li>
+      <li>Data collection: completion rates, error rates, task times, self-reports, eye tracking</li>
+      <li>Post-test: interviews, questionnaires, video analysis</li>
+      <li>Usability dimensions: Effective, Efficient, Engaging, Error Tolerant, Easy to Learn</li>
+    </ul>
+  </div>
+
+  <div class="conclusion">
+    "Test, Test, and Retest" is not redundancy — it is a systematic strategy to uncover different categories of problems at different stages of design maturity. Heuristic evaluation efficiently catches early-stage guideline violations, while cognitive walkthroughs simulate real task flows. Together, these techniques in an iterative cycle create interfaces that genuinely work for real users in real conditions.
+  </div>
+</div>
+
+<!-- ==================== Q8 ==================== -->
+<div class="question-block" id="q8">
+  <div class="q-header">
+    <div class="q-badge">Q8</div>
+    <div>
+      <div class="marks-tag">10 Marks · KL6</div>
+      <div class="q-title">A startup intends to build a comprehensive repository of royalty-free images using leftover photos from a shoot. Elaborate on the seven essential design principles that must be followed, along with appropriate categorization strategies.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Introduction</div>
+    <p>A royalty-free image repository is a <span class="term">multimedia-based information system</span> where visual content — photographs, icons, diagrams, and illustrations — must be created, categorized, and presented in a meaningful, usable way. The UI must make images easy to find, compare, select, and use. Both the design of images/icons themselves and the design of the interface system must follow established principles from the course materials. The seven design principles below combine guidelines for creating meaningful graphics and icons with general UI design commandments.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Design Principle 1: Icon/Image Must Look Like What It Means</div>
+    <p>From the materials: "An icon — something that looks like what it means." Every thumbnail or category icon in the repository must use <span class="term">Resemblance Icons</span> — images that look like what they represent. A "Nature" category should use a leaf or tree icon; "Business" should use a briefcase. If abstract icons are used (Symbol icons), their meaning must be taught through labeling.</p>
+    <p><strong>Application</strong>: Each image category in the repository gets a recognizable, meaningful icon. Captions are placed outside the graphic (not embedded in it) for clarity and translatability.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Design Principle 2: Syntactics and Semantics</div>
+    <p><span class="term">Syntactics</span> refers to an icon's physical structure (shape, size, color). <span class="term">Semantics</span> refers to the icon's meaning. Both must be carefully designed:</p>
+    <ul class="styled">
+      <li>Create images large enough to clearly illustrate alternatives and permit ease in pointing and selecting.</li>
+      <li>Create images of equal size for consistency.</li>
+      <li>Always test illustrations before implementation — never assume an icon is universally understood.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Design Principle 3: Use of Color</div>
+    <p>Color is a powerful coding tool in the image repository interface:</p>
+    <ul class="styled">
+      <li><strong>Use color to relate elements into groupings</strong> — e.g., all Nature images have a green category badge.</li>
+      <li><strong>Use color to break apart separate groupings</strong> — clearly distinguish "Free" from "Premium" images.</li>
+      <li><strong>Use color to call attention to important information</strong> — new uploads highlighted in a distinct accent color.</li>
+      <li>Avoid using too many colors (max 5–7 on any one screen).</li>
+      <li>Be aware of color blindness — never use color as the <em>only</em> differentiator; always pair with text or symbol.</li>
+    </ul>
+    <p>Color has three properties: <strong>Hue</strong> (the color itself), <strong>Chroma/Saturation</strong> (purity, from gray to vivid), and <strong>Value/Intensity</strong> (lightness to darkness).</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Design Principle 4: Multimedia Design — Photographs and Images</div>
+    <p>For the repository's own image assets:</p>
+    <ul class="styled">
+      <li><strong>Photographs/Pictures</strong>: Compress and optimize for web without losing quality. Provide multiple resolutions (thumbnail, web, print).</li>
+      <li><strong>Diagrams and Drawings</strong>: Provide clear, meaningful captions. Scale drawings consistently.</li>
+      <li><strong>The Design Process</strong>: Draw images using professional tools; test icon animation if interactive previews are available.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Design Principle 5: Accessibility and Internationalization</div>
+    <p>The repository will have international users. Design must accommodate:</p>
+    <ul class="styled">
+      <li>Avoid culturally specific images as universal category icons — a thumbs-up icon means different things in different cultures.</li>
+      <li>Provide <strong>alt text</strong> for all images (for screen readers and accessibility).</li>
+      <li>Avoid culturally stereotyped images in categories (no racial, gender, or national stereotypes).</li>
+      <li>Support right-to-left text for Arabic users (the layout must flip horizontally).</li>
+      <li>Icon captions should be positioned outside the graphic for easy translation.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Design Principle 6: Organization, Layout, and Navigation</div>
+    <p>Information must be organized for efficient search and retrieval:</p>
+    <ul class="styled">
+      <li>Divide the image library into logical, meaningful categories (hierarchical: Nature → Wildlife → Birds).</li>
+      <li>Provide a <strong>search facility</strong> (Combo Box — type keyword or select from category) prominently on the homepage.</li>
+      <li>Use <strong>List View Controls</strong> for browsing — either Large Icon (thumbnails with labels) or List view (sorted, columnar).</li>
+      <li>Provide filtering using Check Boxes (select multiple categories, orientations, colors) and Radio Buttons (exclusive: Landscape/Portrait).</li>
+      <li>Maintain a hierarchical information structure with progressively more specific categories.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Design Principle 7: The Seven Design Commandments (Creating Principle)</div>
+    <p>The seven commandments from the course apply directly to building this image repository system:</p>
+    <ol class="styled">
+      <li><strong>Provide a multidisciplinary design team</strong> — photographers, UI designers, and developers all contribute.</li>
+      <li><strong>Solicit early and ongoing user involvement</strong> — test the search/filter interface with real users before launch.</li>
+      <li><strong>Gain a complete understanding of users and their tasks</strong> — who downloads images? Bloggers, designers, marketers — each has different needs.</li>
+      <li><strong>Create the appropriate design</strong> — grid layout for photographers; list layout for stock agency users.</li>
+      <li><strong>Perform rapid prototyping and testing</strong> — test category structure and search interface with paper prototypes first.</li>
+      <li><strong>Modify and iterate the design as much as necessary</strong> — test, modify, and retest categorization until users find images in under 30 seconds.</li>
+      <li><strong>Integrate the design of all system components</strong> — upload portal, search interface, download system, and admin panel must form a cohesive whole.</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Categorization Strategy</div>
+    <table class="styled-table">
+      <tr>
+        <th>Category Level</th>
+        <th>Example Structure</th>
+        <th>UI Control Used</th>
+      </tr>
+      <tr>
+        <td>Level 1 (Broad)</td>
+        <td>Nature | People | Business | Technology | Abstract</td>
+        <td>Tab Control / Top Navigation</td>
+      </tr>
+      <tr>
+        <td>Level 2 (Specific)</td>
+        <td>Nature → Wildlife | Landscapes | Flowers | Oceans</td>
+        <td>Drop-Down List Box</td>
+      </tr>
+      <tr>
+        <td>Level 3 (Attributes)</td>
+        <td>Orientation: Landscape ◉ Portrait ○ | Color Mode ☑ B&amp;W ☑ Color</td>
+        <td>Radio Buttons + Check Boxes</td>
+      </tr>
+      <tr>
+        <td>Search</td>
+        <td>Keyword search with auto-complete suggestions</td>
+        <td>Combo Box</td>
+      </tr>
+      <tr>
+        <td>Sort</td>
+        <td>Newest | Most Downloaded | Highest Rated</td>
+        <td>Drop-Down List Box</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="diagram">
+    <div class="diagram-title">Image Repository — Design & Categorization Flow</div>
+    <div class="flow">
+      <div class="flow-box accent">Image Upload Interface<br><small>Photographer uploads leftover shoot photos</small></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box">Metadata assigned: Category | Tags | Color | Resolution</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box outline">7 Design Principles applied: Icon design, Color coding, Accessibility, Layout</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box gold">Repository Homepage: Search (Combo Box) + Category Browse (Tabs)</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-row">
+        <div class="flow-box">Filter: Checkboxes (multi-category)</div>
+        <div class="flow-box">Sort: Drop-down (Newest / Popular)</div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box">Results: List View Control (Large Icon / Report View)</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-box">Image selected → Preview (Sample Box) → Download</div>
+    </div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-box-title">⚡ Exam-Ready Quick Points</div>
+    <ul>
+      <li>7 Principles: Icon resemblance, Syntactics/Semantics, Color use, Multimedia design, Accessibility/I18n, Organization/Layout, 7 Commandments</li>
+      <li>Icon types: Resemblance (looks like meaning), Symbolic (abstract), Exemplar (example), Arbitrary (must be learned), Analogy (associated)</li>
+      <li>Syntactics = physical structure; Semantics = meaning</li>
+      <li>Color: Hue (what color), Chroma (purity), Value (lightness)</li>
+      <li>Use color to group, separate, and highlight — never as only differentiator</li>
+      <li>Alt text on all images for accessibility</li>
+      <li>3-level hierarchy: Broad → Specific → Attributes</li>
+      <li>Controls: Tabs (level 1), Drop-down (level 2), Radio+Checkbox (level 3), Combo Box (search)</li>
+      <li>7 Commandments: Multidisciplinary team, user involvement, understand users, appropriate design, prototype, iterate, integrate</li>
+    </ul>
+  </div>
+
+  <div class="conclusion">
+    Building an image repository requires more than just organizing photos — it demands careful application of icon design principles, color coding, accessibility, logical categorization, and the seven design commandments. When all these principles are integrated and iteratively tested, the result is a repository where any user can find the right image in seconds, regardless of their background or abilities.
+  </div>
+</div>
+
+<!-- ==================== Q9 ==================== -->
+<div class="question-block" id="q9">
+  <div class="q-header">
+    <div class="q-badge">Q9</div>
+    <div>
+      <div class="marks-tag">10 Marks · KL6</div>
+      <div class="q-title">Discuss how internationalization enhances both usability and accessibility in user interfaces. In your explanation, include how design choices related to icons, multimedia, and color contribute to user comfort, and how accessibility considerations support users with disabilities.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Introduction</div>
+    <p><span class="term">Internationalization</span> is "the process of isolating culturally specific elements from a product." Its companion, <span class="term">Localization</span>, is "the process of infusing a specific cultural context into a previously internationalized product." Together, they ensure that a UI designed in one culture can be used comfortably and effectively by users from any culture, language, or ability. <span class="term">Accessibility</span> extends this philosophy to ensure usability for people with visual, hearing, physical, cognitive, or speech disabilities.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">When to Internationalize and Localize</div>
+    <p><strong>Localize when:</strong></p>
+    <ul class="styled">
+      <li>The market includes few or no English speakers</li>
+      <li>Translation is required by law or by custom</li>
+      <li>The widest possible market is desired</li>
+    </ul>
+    <p><strong>Do not localize when:</strong></p>
+    <ul class="styled">
+      <li>The audience already reads English fluently</li>
+      <li>The cost of retrofitting or rewriting the software is prohibitive</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Words and Text — Internationalization Guidelines</div>
+    <ul class="styled">
+      <li><strong>Use simple English</strong>: Develop a restricted vocabulary; use noun-verb-object sentence structure.</li>
+      <li><strong>Avoid</strong>: Acronyms, abbreviations, slang, obscure phrasing, stringing three nouns together, local jargon, over-friendly writing style, culturally specific examples, racial/gender/national stereotypes.</li>
+      <li><strong>Allow additional screen space</strong>: Text in German can be 30% longer than English; Arabic reads right-to-left and requires horizontal layout mirroring.</li>
+      <li><strong>Adhere to local formats</strong>: Date (DD/MM/YYYY vs MM/DD/YYYY), time (12h vs 24h), currency symbols, address formats, phone number formats.</li>
+      <li><strong>Position icon captions outside the graphic</strong> so they can be translated without redesigning the icon.</li>
+      <li><strong>Modify mnemonics for keyboard access</strong> — keyboard shortcuts using Latin letters may not work for non-Latin scripts.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Icons and Multimedia — International Design Choices</div>
+    <p><strong>Icons</strong>: Many icons carry culturally specific meanings. A mailbox icon looks different in Japan vs. the US. A thumbs-up sign is offensive in some Middle Eastern cultures. Design guidelines:</p>
+    <ul class="styled">
+      <li>Use universal symbols where possible (magnifying glass for search, envelope for email).</li>
+      <li>Test icons with users from target cultures before deployment.</li>
+      <li>Always provide a text caption alongside icons — "in the overwhelming majority of cases, words are more meaningful to users than icons."</li>
+      <li>Avoid images of people gesturing — gestures vary in meaning by culture.</li>
+    </ul>
+    <p><strong>Multimedia</strong>: For audio and video content used in internationalized systems:</p>
+    <ul class="styled">
+      <li>Provide captions/subtitles for all video content (supports both non-native speakers and deaf users).</li>
+      <li>Avoid culturally specific humor or metaphors in instructional videos.</li>
+      <li>Synchronize multimedia elements for accessibility.</li>
+      <li>Provide an option to display animation in a non-animated mode (for users with seizure disorders and for lower-bandwidth regions).</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Color — Cultural and Perceptual Considerations</div>
+    <p>Color meanings vary dramatically across cultures:</p>
+    <table class="styled-table">
+      <tr>
+        <th>Color</th>
+        <th>Western Meaning</th>
+        <th>Eastern/Other Meaning</th>
+      </tr>
+      <tr>
+        <td>White</td>
+        <td>Purity, Cleanliness</td>
+        <td>Mourning, Death (some Asian cultures)</td>
+      </tr>
+      <tr>
+        <td>Red</td>
+        <td>Danger, Error</td>
+        <td>Luck, Prosperity (Chinese culture)</td>
+      </tr>
+      <tr>
+        <td>Green</td>
+        <td>Success, Nature</td>
+        <td>Infidelity (some Latin American cultures)</td>
+      </tr>
+      <tr>
+        <td>Blue</td>
+        <td>Trust, Technology</td>
+        <td>Mourning (Iran); Protection (Middle East)</td>
+      </tr>
+    </table>
+    <p><strong>Design guidelines for color</strong>:</p>
+    <ul class="styled">
+      <li>Never use color as the <em>only</em> differentiator between UI states — always pair with text or symbol (critical for color-blind users).</li>
+      <li>Use color for grouping, highlighting, and separating — not as decoration.</li>
+      <li>For senior citizens: use few colors, avoid blue and green tones (harder to distinguish with age-related vision changes).</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Accessibility — Supporting Users with Disabilities</div>
+    <p><strong>Visual Disabilities</strong>:</p>
+    <ul class="styled">
+      <li>Provide alt text for all images, icons, and graphics.</li>
+      <li>For lengthy image descriptions, provide a link to a separate page.</li>
+      <li>Ensure all functionality is operable via keyboard (no mouse required).</li>
+      <li>Image maps must provide equivalent text menus.</li>
+    </ul>
+    <p><strong>Hearing Disabilities</strong>:</p>
+    <ul class="styled">
+      <li>All audio content must have text captions or transcripts.</li>
+      <li>Do not rely on sound-only alerts — always pair with visual feedback.</li>
+    </ul>
+    <p><strong>Physical Movement Disabilities</strong>:</p>
+    <ul class="styled">
+      <li>Ensure all interactions are keyboard-accessible.</li>
+      <li>Provide large click targets (especially important on mobile).</li>
+      <li>Do not require double-clicks or precise mouse movements.</li>
+    </ul>
+    <p><strong>Cognitive Disabilities</strong>:</p>
+    <ul class="styled">
+      <li>Prioritize information — show most important content first.</li>
+      <li>Avoid moving or changing text.</li>
+      <li>Streamline page design and simplify navigation.</li>
+      <li>Optimize search to reduce memory requirements.</li>
+    </ul>
+    <p><strong>Seizure Disorders</strong>:</p>
+    <ul class="styled">
+      <li>Provide an option to display in a non-animated mode.</li>
+      <li>Avoid rapidly flashing content.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Flowchart — Internationalization & Accessibility Integration</div>
+    <div class="diagram">
+      <div class="diagram-title">I18n + Accessibility Design Flow</div>
+      <div class="flow">
+        <div class="flow-box accent">Design Phase: Identify Target Markets &amp; User Disabilities</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-row">
+          <div class="flow-box">I18n: Extract culturally specific elements<br>(text, colors, icons, formats)</div>
+          <div class="flow-box">Accessibility: Identify disability categories<br>(Visual, Hearing, Motor, Cognitive)</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box outline">Text: Simple English, allow extra screen space for translation<br>Icons: Caption outside graphic, test with target culture<br>Color: No color-only differentiation; cultural color mapping</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-row">
+          <div class="flow-box">Localize: Language, Date format, Currency, Address</div>
+          <div class="flow-box">Accessible: Alt text, Captions, Large targets, Keyboard nav</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box gold">Test with users from target cultures AND with disability users<br>Follow WWW &amp; Section 508 guidelines</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-box-title">⚡ Exam-Ready Quick Points</div>
+    <ul>
+      <li>Internationalization = isolate culturally specific elements; Localization = infuse cultural context</li>
+      <li>Text: simple English, noun-verb-object, avoid jargon/slang/stereotypes, local formats</li>
+      <li>Icon captions: outside the graphic (for translation)</li>
+      <li>Color: Red = luck (China), White = mourning (Japan); never use color alone as signal</li>
+      <li>Multimedia: captions for video, non-animated mode option, synchronize elements</li>
+      <li>Visual disability: alt text, text-only page fallback, keyboard navigation</li>
+      <li>Hearing: text captions + transcripts; no sound-only alerts</li>
+      <li>Motor: large targets, no double-click, keyboard-accessible</li>
+      <li>Cognitive: simplified nav, prioritize info, no moving text</li>
+      <li>Seizure: no flashing; non-animated mode option</li>
+      <li>Senior citizens: 12–14pt sans-serif, black on white, no blue/green, large targets</li>
+    </ul>
+  </div>
+
+  <div class="conclusion">
+    Internationalization and accessibility are not optional features but foundational design requirements. By thoughtfully designing icons with universal meanings, using color without cultural bias, providing multimedia alternatives, and building for disability support from the start — UI designers create interfaces that are truly accessible to everyone, everywhere, regardless of language, culture, or physical ability.
+  </div>
+</div>
+
+<!-- ==================== Q10 ==================== -->
+<div class="question-block" id="q10">
+  <div class="q-header">
+    <div class="q-badge">Q10</div>
+    <div>
+      <div class="marks-tag">10 Marks · KL6</div>
+      <div class="q-title">Consider an online card-matching game as a case study. Describe the principles of direct and indirect manipulation in UI design, and identify specific interaction points where improvements or corrections may be required.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Introduction</div>
+    <p>The concept of <span class="term">Direct Manipulation</span> was coined by Shneiderman in 1982. It describes a style of interaction where "the system is portrayed as an extension of the real world" with objects and actions that are continuously visible and where actions are rapid, incremental, and reversible with visible display of results. A card-matching game is an ideal case study because it naturally involves both direct manipulation (clicking/flipping cards) and indirect manipulation (selecting from menus, using score controls). Understanding where each type is appropriate is critical for creating an engaging, frustration-free game UI.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Principles of Direct Manipulation</div>
+    <p>Shneiderman's direct manipulation system must have:</p>
+    <ol class="styled">
+      <li><strong>Continuous visibility of objects and actions</strong>: At all times, the user can see all cards (face-down until clicked), the score, and the timer — nothing is hidden without reason. "What You See Is What You Get" (WYSIWYG).</li>
+      <li><strong>Actions are rapid and incremental with visible results</strong>: When a user clicks a card, it flips immediately (under 1 second). The result of the action is instantly visible — the card face appears.</li>
+      <li><strong>Incremental actions are easily reversible</strong>: If a user accidentally clicks the wrong card, the system should allow an "Undo" or the card simply flips back after a short pause. No permanent consequences from accidental actions.</li>
+      <li><strong>System is an extension of the real world</strong>: The card-matching game mimics the physical card game. Users don't need instructions if the metaphor is strong enough — clicking a card feels like reaching out and turning a physical card.</li>
+    </ol>
+    <div class="highlight-box"><strong>WYSIWYG</strong> (Hatfield, 1981): What you see on screen matches what you get — the card you click is exactly the card that flips.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Direct Manipulation in the Card-Matching Game</div>
+    <p>Direct manipulation interaction points in the game:</p>
+    <ul class="styled">
+      <li><strong>Card flipping</strong>: Clicking/tapping a card directly flips it — the user acts on the object (card) itself, not through a menu or command. The visual result (card face) is immediately shown.</li>
+      <li><strong>Drag and Drop</strong>: A higher-level variant — in some card game implementations, users drag cards from one pile to another (direct manipulation). The card moves with the pointer in real-time.</li>
+      <li><strong>Visual match feedback</strong>: When two cards match, they light up, change color, or animate — this is direct, immediate visual confirmation of the action's result.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Indirect Manipulation</div>
+    <p><span class="term">Indirect Manipulation</span> occurs when an operation is performed through an intermediate mechanism rather than directly on the object. It results from:</p>
+    <ul class="styled">
+      <li>Operations being difficult to conceptualize graphically</li>
+      <li>Limited graphics capability of the system</li>
+      <li>Limited screen space for placing manipulation controls</li>
+      <li>Difficulties for people to learn and remember all operations and actions</li>
+    </ul>
+    <p>In a card-matching game, indirect manipulation includes:</p>
+    <ul class="styled">
+      <li><strong>Menu bar</strong>: Game settings accessed through File → Settings → Difficulty. The menu is a textual list of operations (indirect manipulation). As stated: "The menu itself is a textual list of operations — indirect manipulation."</li>
+      <li><strong>Text box for entering player name</strong>: The user types a name but doesn't directly manipulate an on-screen object.</li>
+      <li><strong>Spin Box for selecting number of card pairs</strong>: Clicking up/down arrows to set 6, 8, or 10 pairs — the user affects a value through an intermediate control, not directly.</li>
+      <li><strong>Drop-down list for selecting game theme</strong>: Choosing "Animals," "Vehicles," or "Colors" from a drop-down — indirect manipulation to change card face designs.</li>
+    </ul>
+    <p>"Most window systems are a combination of both direct and indirect manipulation. A menu may be accessed by pointing at a menu icon (direct manipulation). The menu itself, however, is a textual list of operations (indirect manipulation)."</p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Advantages of Direct Manipulation (Graphical System)</div>
+    <ul class="styled">
+      <li>Symbols recognized faster than text</li>
+      <li>Faster learning and faster use</li>
+      <li>Fewer errors; immediate feedback</li>
+      <li>Predictable system responses; easily reversible actions</li>
+      <li>Reduced anxiety; more natural feel</li>
+      <li>Increased feeling of control</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Interaction Points Requiring Improvement</div>
+    <table class="styled-table">
+      <tr>
+        <th>Interaction Point</th>
+        <th>Current Problem</th>
+        <th>Improvement</th>
+      </tr>
+      <tr>
+        <td>Card flip animation</td>
+        <td>No animation — card instantly shows face (jarring, no visual continuity)</td>
+        <td>Add a 3D flip animation (&lt;0.5s) to reinforce the physical card metaphor</td>
+      </tr>
+      <tr>
+        <td>Matched pair feedback</td>
+        <td>Matched cards just disappear silently</td>
+        <td>Add visual highlight (glow), sound feedback, and Balloon Tip "Match!"</td>
+      </tr>
+      <tr>
+        <td>Mismatched pair</td>
+        <td>Cards stay face-up indefinitely, confusing the user</td>
+        <td>Auto-flip back after 1.5 seconds; ensure consistency of delay</td>
+      </tr>
+      <tr>
+        <td>Game settings</td>
+        <td>Buried in a menu (indirect, hard to discover)</td>
+        <td>Add a visible Toolbar with settings icons (direct manipulation); use ToolTips</td>
+      </tr>
+      <tr>
+        <td>Undo button</td>
+        <td>No undo available</td>
+        <td>Provide a clearly labeled Command Button "Undo Last Flip" (reversibility principle)</td>
+      </tr>
+      <tr>
+        <td>Score display</td>
+        <td>Score hidden in a sub-menu</td>
+        <td>Use Static Text Field / Progress Indicator on main screen (continuous visibility)</td>
+      </tr>
+      <tr>
+        <td>Timer</td>
+        <td>No visual representation of time remaining</td>
+        <td>Progress Indicator bar (filling from right to left as time decreases) on main screen</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Flowchart — Direct vs. Indirect Manipulation in Card Game</div>
+    <div class="diagram">
+      <div class="diagram-title">Direct & Indirect Manipulation — Card Matching Game</div>
+      <div class="flow">
+        <div class="flow-box accent">Game Interface Launched</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-row">
+          <div class="flow-box">DIRECT MANIPULATION<br>Click/tap card directly<br>→ Card flips (immediate)</div>
+          <div class="flow-box">INDIRECT MANIPULATION<br>Access Settings Menu<br>→ Drop-down for theme</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box outline">Card Flip Result: Immediate visible feedback<br>(3D animation + face shown)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-row">
+          <div class="flow-box accent">MATCH! → Glow + Sound + "Match!" Balloon Tip</div>
+          <div class="flow-box">NO MATCH → Cards auto-flip back after 1.5s</div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box">Score (Static Text) + Timer (Progress Indicator) — always visible on screen</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box gold">Game Over → Summary screen with "Play Again?" Command Button<br>(Easily reversible — undo available throughout)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exam-box">
+    <div class="exam-box-title">⚡ Exam-Ready Quick Points</div>
+    <ul>
+      <li>Direct Manipulation (Shneiderman, 1982): Continuous visibility, rapid-incremental-reversible actions, real-world metaphor, WYSIWYG</li>
+      <li>In card game: Clicking card to flip = Direct Manipulation</li>
+      <li>Indirect Manipulation: Menu access, text entry, spin boxes, drop-downs</li>
+      <li>Most systems combine both: Icon click = direct; resulting menu = indirect</li>
+      <li>DM Advantages: Faster learning, fewer errors, immediate feedback, reversible, reduces anxiety</li>
+      <li>DM Disadvantages: Greater design complexity, may consume more space, not always preferred</li>
+      <li>Improvement areas: Add flip animation, visual/sound match feedback, auto-flip mismatch, undo button, visible timer/score</li>
+      <li>Reversibility is a core direct manipulation principle — always allow undo</li>
+      <li>Continuous visibility: score, timer, all cards must be visible at all times on main screen</li>
+    </ul>
+  </div>
+
+  <div class="conclusion">
+    Direct and indirect manipulation are complementary, not competing, approaches in UI design. A card-matching game perfectly illustrates this blend — physical card actions (clicking, flipping, matching) use direct manipulation for naturalness and immediacy, while game settings and configurations use indirect manipulation through menus and forms. By ensuring continuous visibility, immediate feedback, easy reversibility, and appropriate use of both manipulation styles, the game transforms into an intuitive, engaging, and user-friendly experience.
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<div style="background: var(--ink); color: var(--cream); padding: 30px 60px; text-align: center; margin-top: 40px;">
+  <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; opacity: 0.5; letter-spacing: 2px;">
+    UI/UX DESIGN · 10 QUESTIONS · ALL ANSWERS BASED STRICTLY ON COURSE PDFs · KL6 BLOOM'S TAXONOMY
+  </p>
+</div>
+
+</body>
+</html>
